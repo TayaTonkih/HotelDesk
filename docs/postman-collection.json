@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "HotelDesk API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register user",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Администратор системы\",\n  \"login\": \"admin\",\n  \"password\": \"admin123\",\n  \"role\": \"Администратор\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login user",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"login\": \"admin\",\n  \"password\": \"admin123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Get guests",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/guests"
+      }
+    },
+    {
+      "name": "Create guest",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Тестовый Гость\",\n  \"gender\": \"М\",\n  \"passportSeries\": \"1111\",\n  \"passportNumber\": \"222222\",\n  \"birthDate\": \"2000-01-01\",\n  \"phone\": \"+79009990000\",\n  \"email\": \"test@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/api/guests"
+      }
+    },
+    {
+      "name": "Get rooms",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/rooms"
+      }
+    },
+    {
+      "name": "Get bookings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Get payments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/payments"
+      }
+    }
+  ]
+}
+
